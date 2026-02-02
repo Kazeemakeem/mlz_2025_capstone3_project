@@ -28,18 +28,35 @@ def load_data():
     return df
 
 def train_model(df):
-    
-	features = ['radius_mean', 'texture_mean', 'perimeter_mean',
-			'area_mean', 'smoothness_mean', 'compactness_mean', 'concavity_mean',
-			'concave_points_mean', 'symmetry_mean', 'fractal_dimension_mean',
-			'radius_se', 'texture_se', 'perimeter_se', 'area_se', 'smoothness_se',
-			'compactness_se', 'concavity_se', 'concave_points_se', 'symmetry_se',
-			'fractal_dimension_se', 'radius_worst', 'texture_worst',
-			'perimeter_worst', 'area_worst', 'smoothness_worst',
-			'compactness_worst', 'concavity_worst', 'concave_points_worst',
-			'symmetry_worst', 'fractal_dimension_worst']
+	features = df.columns.tolist()
+	features.remove('diagnosis') 
 			
 	y_train = df.diagnosis
+
+	X = df[features]
+	X_mean = np.mean(X, axis=0)
+	X_std = np.std(X, axis=0)
+	X_scaled = (X - X_mean) / X_std
+	cov_matrix = np.cov(X_scaled.T)
+
+	eigenvalues, eigenvectors = np.linalg.eig(cov_matrix)
+	idx = eigenvalues.argsort()[::-1]
+	eigenvalues = eigenvalues[idx]
+	eigenvectors = eigenvectors[:, idx]
+
+	total_variance = np.sum(eigenvalues)
+	var_exp = eigenvalues / total_variance
+	cum_var_exp = np.cumsum(var_exp)
+
+	k = np.argmax(cum_var_exp >= 0.95) + 1
+	projection_matrix = eigenvectors[:, :k]
+
+	X_pca = np.dot(X_scaled, projection_matrix)
+	pca_df = pd.DataFrame(X_pca, columns=[f'PC{i+1}' for i in range(k)])
+
+	df = pca_df
+
+	features = df.columns.tolist()
 	
 	train_dict = df[features].to_dict(orient='records')
 

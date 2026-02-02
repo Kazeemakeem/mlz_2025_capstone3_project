@@ -33,7 +33,7 @@ This Breast Cancer Dataset(source - "https://www.kaggle.com/datasets/yasserh/bre
 
 ## 4.0 MODELING APPROACH
 
-    The modeling approach for the income prediction task employed focused on robust evaluation due to the imbalanced nature of the dataset. I established a baseline using Logistic Regression and evaluated subsequent models using Area Under the Precision-Recall Curve (AUC-PR) as the primary metric. We employed cross-validation throughout the process to ensure model stability and then progressed to more complex algorithms, including Decision Tree, Random Forest and XGBoost. This systematic progression allowed us to compare model performance effectively and select the most suitable algorithm for predicting high-income earners.
+    The modeling approach for the breast cancer prediction task employed focused on robust evaluation due to the imbalanced nature of the dataset. As necessary, Principal Component Analysis (PCA) was carried on the data  as an approach to dimensionality reduction prior to model training to address strong correlation among some features. I established a baseline using Logistic Regression and evaluated subsequent models using Area Under the Precision-Recall Curve (AUC-PR) as the primary metric. We employed cross-validation throughout the process to ensure model stability and then progressed to more complex algorithms, including Decision Tree, Random Forest and XGBoost. This systematic progression allowed us to compare model performance effectively and select the most suitable algorithm for predicting tumor malignancy.
 
 ## 5.0 RUNNING LOCALLY
 
